@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Definición de la paleta Purple Heart para v4 */
+  --color-purple-heart-50: #eeefff;
+  --color-purple-heart-100: #dfe1ff;
+  --color-purple-heart-200: #c5c7ff;
+  --color-purple-heart-300: #a4a3fe;
+  --color-purple-heart-400: #897efb;
+  --color-purple-heart-500: #765ff5;
+  --color-purple-heart-600: #6941ea;
+  --color-purple-heart-700: #5831cc;
+  --color-purple-heart-800: #492da6;
+  --color-purple-heart-900: #3e2c83;
+  --color-purple-heart-950: #261a4c;
+}
+
+/* Tus ajustes de Retail-GO */
+@layer base {
+  body {
+    background-color: var(--color-purple-heart-50);
+    color: #1e293b; /* slate-900 */
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* DISEÑO DE TICKET PARA IMPRESORA TERMICA 80mm */
+@media print {
+  /* Ocultar todo el sistema */
+  nav, aside, button, header, main > *:not(.printable-ticket) {
+    display: none !important;
+  }
+  
+  .printable-ticket {
+    display: block !important;
+    width: 80mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    padding: 10px;
+    color: black !important;
+    background: white !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}
+
+.printable-ticket {
+    display: none; /* Se oculta en pantalla normal */
+}
