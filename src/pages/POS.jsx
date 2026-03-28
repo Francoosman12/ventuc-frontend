@@ -29,7 +29,7 @@ const POS = () => {
   const { products, fetchProducts, loading: invLoading } = useInventoryStore();
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Todas"); // Estado para categorías
+  const [selectedCategory, _1] = useState("Todas"); // Estado para categorías
   const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
@@ -38,10 +38,10 @@ const POS = () => {
   }, []);
 
   // 1. Extraer categorías únicas dinámicamente
-  const categories = useMemo(() => {
+  /* const categories = useMemo(() => {
     const cats = products.map((p) => p.category || "General");
     return ["Todas", ...new Set(cats)];
-  }, [products]);
+  }, [products]); */
 
   // 2. Lógica de Filtrado y ORDENAMIENTO (Stock disponible primero)
   const processedProducts = useMemo(() => {

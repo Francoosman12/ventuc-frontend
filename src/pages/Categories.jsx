@@ -8,11 +8,9 @@ import {
   RefreshCw,
   Edit3,
   X,
-  Save,
   CheckSquare,
   Square,
   FolderInput,
-  Check,
 } from "lucide-react";
 
 const Categories = () => {
@@ -21,7 +19,6 @@ const Categories = () => {
     fetchCategories,
     addCategory,
     updateCategory,
-    deleteCategory,
     bulkDeleteCategories,
     bulkUpdateParent,
     syncCategories,

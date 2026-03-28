@@ -4,7 +4,6 @@ import {
   ShieldCheck,
   UserPlus,
   Trash2,
-  ShieldAlert,
   Key,
   Search,
   Filter,
@@ -16,7 +15,7 @@ import {
 import UserModal from "./UserModal"; // Necesitaremos este componente
 
 const Staff = () => {
-  const { users, fetchUsers, deleteUser, loading } = useUserStore();
+  const { users, fetchUsers, deleteUser, _1 } = useUserStore();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -46,10 +45,10 @@ const Staff = () => {
     setIsModalOpen(true);
   };
 
-  const handleEdit = (user) => {
+ /*  const handleEdit = (user) => {
     setEditingUser(user);
     setIsModalOpen(true);
-  };
+  }; */
 
   const handleDelete = async (id, name) => {
     if (

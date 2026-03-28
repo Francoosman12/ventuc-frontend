@@ -3,13 +3,10 @@ import {
   ShoppingCart,
   Package,
   ShieldCheck,
-  Zap,
   ArrowRight,
   CheckCircle2,
   BarChart3,
   Users,
-  Globe,
-  Clock,
   Layers,
   Star,
 } from "lucide-react";

@@ -8,7 +8,6 @@ import {
   CreditCard,
   LogOut,
   Settings,
-  Receipt,
   ChevronDown,
   ChevronUp,
   ShieldCheck,

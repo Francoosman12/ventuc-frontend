@@ -9,6 +9,7 @@ import {
   Lock,
   Shield,
 } from "lucide-react";
+import { showError } from "../utils/messages";
 
 const UserModal = ({ isOpen, onClose, editingUser }) => {
   const { createUser, updateUser } = useUserStore();
@@ -54,7 +55,7 @@ const UserModal = ({ isOpen, onClose, editingUser }) => {
     if (res.success) {
       onClose();
     } else {
-      alert(res.error || "Ocurrió un error en el registro de identidad.");
+      showError(res.error || "Ocurrió un error en el registro de identidad.");
     }
     setIsSaving(false);
   };

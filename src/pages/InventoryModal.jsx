@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useInventoryStore } from "../store/useInventoryStore";
 import { useCategoryStore } from "../store/useCategoryStore"; // Importado para categorías dinámicas
 import { X, CheckCircle2, ShoppingBag, BarChart2, Layers } from "lucide-react";
+import { showError } from "../utils/messages";
 
 const InventoryModal = ({ isOpen, onClose, editingProduct }) => {
   const { addProduct, updateProduct } = useInventoryStore();
@@ -77,7 +78,7 @@ const InventoryModal = ({ isOpen, onClose, editingProduct }) => {
     if (res.success) {
       onClose();
     } else {
-      alert(res.error || "Ocurrió un error al procesar la solicitud");
+      showError(res.error || "Ocurrió un error al procesar la solicitud");
     }
   };
 

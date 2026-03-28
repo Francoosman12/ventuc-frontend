@@ -7,7 +7,6 @@ import {
   Eye,
   Calendar,
   User,
-  CreditCard,
 } from "lucide-react";
 
 const SalesHistory = () => {

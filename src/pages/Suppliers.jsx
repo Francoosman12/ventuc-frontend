@@ -10,7 +10,6 @@ import {
   Trash2,
   Search,
   Filter,
-  Hash,
   ArrowUpRight,
   AlertCircle,
   FileText,

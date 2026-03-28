@@ -1,20 +1,17 @@
 import { useState, useEffect } from "react";
 import {
   X,
-  ShieldCheck,
-  Mail,
   Database,
   ShoppingBag,
-  Fingerprint,
   Save,
   Edit2,
-  CheckCircle2,
   Briefcase,
   Award,
   BarChart3,
   TrendingUp,
 } from "lucide-react";
 import api from "../../api/api";
+import { showError, showSucess } from "../../utils/messages";
 
 const TenantDetailModal = ({ isOpen, onClose, data, onRefresh }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -44,9 +41,9 @@ const TenantDetailModal = ({ isOpen, onClose, data, onRefresh }) => {
       await api.put(`/master/tenants/${data.tenant._id}`, editForm);
       setIsEditing(false);
       if (onRefresh) onRefresh();
-      alert("✅ Datos actualizados correctamente");
+      showSucess("✅ Datos actualizados correctamente");
     } catch (error) {
-      alert("❌ Error al actualizar");
+      showError("❌ Error al actualizar");
     } finally {
       setLoading(false);
     }

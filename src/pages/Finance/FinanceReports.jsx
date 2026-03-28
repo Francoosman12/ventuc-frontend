@@ -1,16 +1,12 @@
 import { useEffect } from "react";
 import {
   TrendingUp,
-  TrendingDown,
   Target,
   History,
   Loader2,
-  DollarSign,
   CheckCircle,
-  ArrowRight,
   AlertCircle,
   Wallet,
-  Users,
   Award,
   BarChart3,
 } from "lucide-react";

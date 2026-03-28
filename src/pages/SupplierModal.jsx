@@ -4,11 +4,8 @@ import {
   X,
   CheckCircle2,
   Truck,
-  User,
-  Phone,
-  Mail,
-  MapPin,
 } from "lucide-react";
+import { showError } from "../utils/messages";
 
 const SupplierModal = ({ isOpen, onClose, editingSupplier }) => {
   const { addSupplier, updateSupplier } = useSupplierStore();
@@ -44,7 +41,7 @@ const SupplierModal = ({ isOpen, onClose, editingSupplier }) => {
       res = await addSupplier(formData);
     }
     if (res.success) onClose();
-    else alert(res.error || "Error al procesar proveedor");
+    else showError(res.error || "Error al procesar proveedor");
   };
 
   if (!isOpen) return null;

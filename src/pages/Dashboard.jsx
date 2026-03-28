@@ -1,15 +1,11 @@
 import { useEffect } from "react";
 import {
   Package,
-  ShoppingCart,
   DollarSign,
-  TrendingUp,
   AlertTriangle,
   Activity,
-  ArrowUpRight,
   CheckCircle2,
   Loader2,
-  Award,
   Trophy,
   ChevronRight,
   UserCheck,

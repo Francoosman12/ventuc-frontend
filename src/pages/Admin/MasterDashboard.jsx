@@ -2,19 +2,18 @@ import { useEffect, useState } from "react";
 import {
   ShieldAlert,
   Building2,
-  TrendingUp,
   Users,
   ToggleLeft,
   ToggleRight,
   Search,
   CheckCircle2,
   AlertTriangle,
-  BadgeDollarSign,
   ExternalLink,
   Loader2,
 } from "lucide-react";
 import api from "../../api/api";
 import TenantDetailModal from "../../components/Admin/TenantDetailModal";
+import { showError } from "../../utils/messages";
 
 const MasterDashboard = () => {
   const [tenants, setTenants] = useState([]);
@@ -53,7 +52,7 @@ const MasterDashboard = () => {
         ),
       );
     } catch (error) {
-      alert("No se pudo cambiar el estado del comercio");
+      showError("No se pudo cambiar el estado del comercio");
     }
   };
 
@@ -78,7 +77,7 @@ const MasterDashboard = () => {
       setIsModalOpen(true); // Abrimos el modal
     } catch (error) {
       console.error("No se pudo obtener el detalle", error);
-      alert("Error al cargar la información del comercio");
+      showError("Error al cargar la información del comercio");
     } finally {
       setIsFetchingDetail(false);
     }
@@ -304,7 +303,7 @@ const MasterDashboard = () => {
   );
 };
 
-const LayoutDashboard = ({ size, className }) => (
+/* const LayoutDashboard = ({ size, className }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={size}
@@ -322,6 +321,6 @@ const LayoutDashboard = ({ size, className }) => (
     <rect width="7" height="9" x="14" y="12" rx="1" />
     <rect width="7" height="5" x="3" y="16" rx="1" />
   </svg>
-);
+); */
 
 export default MasterDashboard;

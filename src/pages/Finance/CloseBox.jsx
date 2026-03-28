@@ -7,8 +7,8 @@ import {
   AlertCircle,
   TrendingUp,
   Loader2,
-  DollarSign,
 } from "lucide-react";
+import { showError, showinfo, showSucess } from "../../utils/messages";
 
 export const CloseBox = () => {
   const { activeSession, checkActiveSession } = useFinanceStore();
@@ -40,7 +40,7 @@ export const CloseBox = () => {
   const handleClose = async () => {
     // 1. Validaciones previas
     if (!closingBalance || Number(closingBalance) < 0) {
-      return alert("Por favor, ingresa un monto de cierre válido.");
+      return showinfo("Por favor, ingresa un monto de cierre válido.");
     }
 
     setIsClosing(true);
@@ -53,13 +53,13 @@ export const CloseBox = () => {
       // 3. Actualizar estado global y limpiar la sesión activa
       await checkActiveSession();
 
-      alert("✅ Caja cerrada exitosamente. El reporte ha sido archivado.");
+      showSucess("✅ Caja cerrada exitosamente. El reporte ha sido archivado.");
 
       // 4. Redireccionar al Dashboard de inicio
       navigate("/");
     } catch (error) {
       console.error(error);
-      alert(
+      showError(
         error.response?.data?.message || "Error al intentar cerrar la caja.",
       );
     } finally {

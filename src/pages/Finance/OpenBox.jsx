@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useFinanceStore } from "../../store/useFinanceStore";
 import { Wallet, ArrowRightCircle } from "lucide-react";
+import { showinfo } from "../../utils/messages";
 
 export const OpenBox = () => {
   const [amount, setAmount] = useState("");
   const { openBox } = useFinanceStore();
 
   const handleOpen = async () => {
-    if (!amount || amount < 0) return alert("Ingresa un monto válido");
+    if (!amount || amount < 0) return showinfo("Ingresa un monto válido");
     await openBox(amount);
   };
 
