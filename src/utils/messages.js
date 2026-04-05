@@ -20,7 +20,6 @@ export const showError = (message) => {
   Swal.fire({
     icon: "error",
     title: message,
-    footer: '<a href="#">Why do I have this issue?</a>',
   });
 };
 
