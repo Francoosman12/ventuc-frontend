@@ -85,13 +85,8 @@ const Inventory = () => {
 
   const toggleStatus = async (product) => {
     const newStatus = !product.isActive;
-    // IMPORTANTE: Aseguramos que pasamos los IDs para no corromper la DB
-    await updateProduct(product._id, {
-      ...product,
-      isActive: newStatus,
-      category: product.category?._id || product.category,
-      subCategory: product.subCategory?._id || product.subCategory,
-    });
+    // Solo mandamos el campo que cambia. El backend hace partial update.
+    await updateProduct(product._id, { isActive: newStatus });
   };
 
   const handleEdit = (product) => {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Home,
   Package,
@@ -8,37 +8,61 @@ import {
   CreditCard,
   LogOut,
   Settings,
-  Receipt,
   ChevronDown,
   ChevronUp,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
+import { useSettingsStore } from "../store/useSettingsStore";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const Sidebar = () => {
   const { user, logout } = useAuthStore();
+  const { subscription, fetchSettings, daysUntilTrialEnd } = useSettingsStore();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Estado para manejar qué menús desplegables están abiertos
-  // Detectamos la ruta actual para que el menú se abra solo al recargar si estás dentro de una opción
+  // Cargamos las settings al montar el sidebar (solo si hay usuario logueado y no es SUPER_ADMIN)
+  useEffect(() => {
+    if (user && user.role !== "SUPER_ADMIN") {
+      fetchSettings();
+    }
+  }, [user, fetchSettings]);
+
+  // Estado para manejar qué menús desplegables están abiertos manualmente
   const [openMenus, setOpenMenus] = useState({
-    productos:
-      location.pathname.includes("/inventory") ||
-      location.pathname.includes("/categories"),
-    finanzas: location.pathname.includes("/finance"),
+    productos: false,
+    finanzas: false,
   });
 
   const toggleMenu = (menu) => {
     setOpenMenus((prev) => ({ ...prev, [menu]: !prev[menu] }));
   };
 
+  // Detecta si estás dentro de cada grupo (forza abierto)
+  const isInProductos =
+    location.pathname.includes("/inventory") ||
+    location.pathname.includes("/categories");
+  const isInFinanzas = location.pathname.includes("/finance");
+
+  const productosOpen = isInProductos || openMenus.productos;
+  const finanzasOpen = isInFinanzas || openMenus.finanzas;
+
   // Función para detectar si un link es el activo
   const isActive = (path) => location.pathname === path;
 
   // Roles que pueden ver las herramientas de gestión de local
   const isManagement = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
+
+  // Estado de la suscripción para mostrar avisos
+  const trialDays = daysUntilTrialEnd?.();
+  const isInGrace = subscription?.status === "GRACE_PERIOD";
+  const isTrialEndingSoon =
+    subscription?.status === "ACTIVE" &&
+    trialDays !== null &&
+    trialDays !== undefined &&
+    trialDays <= 7;
 
   return (
     <aside className="w-72 h-screen bg-purple-heart-950 text-white flex flex-col sticky top-0 border-r border-purple-heart-900 shadow-2xl shrink-0 z-50 font-sans">
@@ -48,6 +72,35 @@ const Sidebar = () => {
           VENTUC
         </h2>
       </div>
+
+      {/* AVISO DE SUSCRIPCIÓN */}
+      {(isInGrace || isTrialEndingSoon) && isManagement && (
+        <div
+          onClick={() => navigate("/settings")}
+          className={`mx-4 mt-4 p-3 rounded-xl cursor-pointer flex items-start gap-2 ${
+            isInGrace
+              ? "bg-red-500/20 border border-red-500/40"
+              : "bg-amber-500/20 border border-amber-500/40"
+          }`}
+        >
+          <AlertCircle
+            size={16}
+            className={
+              isInGrace ? "text-red-300 mt-0.5" : "text-amber-300 mt-0.5"
+            }
+          />
+          <div className="text-xs">
+            <p
+              className={`font-bold ${isInGrace ? "text-red-200" : "text-amber-200"}`}
+            >
+              {isInGrace ? "Suscripción en gracia" : `Trial: ${trialDays} días`}
+            </p>
+            <p className={isInGrace ? "text-red-300/80" : "text-amber-300/80"}>
+              Activá un plan
+            </p>
+          </div>
+        </div>
+      )}
 
       <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto custom-scrollbar">
         {/* --- SECCIÓN MASTER (SOLO SUPER_ADMIN) --- */}
@@ -77,7 +130,7 @@ const Sidebar = () => {
               Analítica y Gestión
             </p>
 
-            {/* INICIO / DASHBOARD (RUTA CAMBIADA A /dashboard) */}
+            {/* INICIO / DASHBOARD */}
             <button
               onClick={() => navigate("/dashboard")}
               className={`w-full flex items-center gap-4 px-6 py-3.5 rounded-2xl transition-all font-bold ${
@@ -95,8 +148,7 @@ const Sidebar = () => {
               <button
                 onClick={() => toggleMenu("productos")}
                 className={`w-full flex items-center justify-between gap-4 px-6 py-3.5 rounded-2xl font-bold transition-all ${
-                  location.pathname.includes("/inventory") ||
-                  location.pathname.includes("/categories")
+                  isInProductos
                     ? "text-white"
                     : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"
                 }`}
@@ -105,7 +157,7 @@ const Sidebar = () => {
                   <Package size={20} />
                   <span className="text-sm tracking-tight">Catálogo</span>
                 </div>
-                {openMenus.productos ? (
+                {productosOpen ? (
                   <ChevronUp size={16} />
                 ) : (
                   <ChevronDown size={16} />
@@ -114,7 +166,7 @@ const Sidebar = () => {
 
               <div
                 className={`mt-1 ml-6 space-y-1 overflow-hidden transition-all duration-300 ${
-                  openMenus.productos ? "max-h-40" : "max-h-0"
+                  productosOpen ? "max-h-40" : "max-h-0"
                 }`}
               >
                 <button
@@ -145,7 +197,7 @@ const Sidebar = () => {
               <button
                 onClick={() => toggleMenu("finanzas")}
                 className={`w-full flex items-center justify-between gap-4 px-6 py-3.5 rounded-2xl font-bold transition-all ${
-                  location.pathname.includes("/finance")
+                  isInFinanzas
                     ? "text-white"
                     : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"
                 }`}
@@ -154,7 +206,7 @@ const Sidebar = () => {
                   <CreditCard size={20} />
                   <span className="text-sm">Finanzas</span>
                 </div>
-                {openMenus.finanzas ? (
+                {finanzasOpen ? (
                   <ChevronUp size={16} />
                 ) : (
                   <ChevronDown size={16} />
@@ -163,7 +215,7 @@ const Sidebar = () => {
 
               <div
                 className={`mt-1 ml-6 space-y-1 overflow-hidden transition-all duration-300 ${
-                  openMenus.finanzas ? "max-h-40" : "max-h-0"
+                  finanzasOpen ? "max-h-40" : "max-h-0"
                 }`}
               >
                 <button
@@ -218,7 +270,7 @@ const Sidebar = () => {
           }`}
         >
           <Truck size={20} />
-          <span className="text-sm tracking-tight">Proveedores B2B</span>
+          <span className="text-sm tracking-tight">Proveedores</span>
         </button>
 
         {/* AJUSTES FINALES (SOLO ADMIN) */}
@@ -229,14 +281,22 @@ const Sidebar = () => {
             </p>
             <button
               onClick={() => navigate("/staff")}
-              className={`w-full flex items-center gap-4 px-6 py-3.5 rounded-2xl transition-all font-bold ${isActive("/staff") ? "bg-purple-heart-600 shadow-lg text-white" : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"}`}
+              className={`w-full flex items-center gap-4 px-6 py-3.5 rounded-2xl transition-all font-bold ${
+                isActive("/staff")
+                  ? "bg-purple-heart-600 shadow-lg text-white"
+                  : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"
+              }`}
             >
               <Users size={20} />
               <span className="text-sm">Personal y Roles</span>
             </button>
             <button
               onClick={() => navigate("/settings")}
-              className={`w-full flex items-center gap-4 px-6 py-3.5 rounded-2xl transition-all font-bold ${isActive("/settings") ? "bg-purple-heart-600 shadow-lg text-white" : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"}`}
+              className={`w-full flex items-center gap-4 px-6 py-3.5 rounded-2xl transition-all font-bold ${
+                isActive("/settings")
+                  ? "bg-purple-heart-600 shadow-lg text-white"
+                  : "text-purple-heart-300 hover:bg-purple-heart-800/50 hover:text-white"
+              }`}
             >
               <Settings size={20} />
               <span className="text-sm">Configuración</span>

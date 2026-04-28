@@ -9,7 +9,7 @@ import { CloseBox } from "./pages/Finance/CloseBox";
 import { useAuthStore } from "./store/useAuthStore";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Landing from "./pages/Landing"; // NUEVO
+import Landing from "./pages/Landing";
 import Suppliers from "./pages/Suppliers";
 import Staff from "./pages/Staff";
 import Settings from "./pages/Settings";
@@ -41,9 +41,8 @@ function App() {
           path="/"
           element={
             !isAuthenticated ? (
-              <Landing /> /* Visitante: Ve la landing page */
+              <Landing />
             ) : (
-              /* Usuario logueado: Redirigimos a su Dashboard correspondiente */
               <Navigate
                 to={
                   user?.role === "SUPER_ADMIN"
@@ -87,7 +86,6 @@ function App() {
                     />
 
                     {/* DASHBOARD ANALYTICS (ADMIN) */}
-                    {/* Nota: He movido Dashboard a /dashboard para no chocar con la Landing en / */}
                     <Route
                       path="/dashboard"
                       element={

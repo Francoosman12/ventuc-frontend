@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import api from '../api/api';
+import api, { unwrapList } from '../api/api';
 
 export const useSupplierStore = create((set) => ({
   suppliers: [],
@@ -9,7 +9,8 @@ export const useSupplierStore = create((set) => ({
     set({ loading: true });
     try {
       const { data } = await api.get('/suppliers');
-      set({ suppliers: data, loading: false });
+      const { items } = unwrapList(data);
+      set({ suppliers: items, loading: false });
     } catch (error) {
       set({ loading: false });
     }

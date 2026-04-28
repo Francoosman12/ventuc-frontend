@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
 import api from "../api/api";
 import { useAuthStore } from "../store/useAuthStore";
 
 const Login = () => {
+  const navigate = useNavigate(); // FIX: faltaba esta importación/declaración
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,21 +21,27 @@ const Login = () => {
     try {
       const { data } = await api.post("/auth/login", { email, password });
 
-      // 1. Guardamos en Zustand y LocalStorage
       setAuth(data.user, data.token);
 
-      // 2. Redirección Inteligente según el ROL
+      // Redirección según rol
       if (data.user.role === "SUPER_ADMIN") {
         navigate("/master-panel");
       } else if (data.user.role === "ADMIN") {
-        navigate("/");
+        navigate("/dashboard");
       } else {
         navigate("/pos");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Error al conectar con el servidor",
-      );
+      // Manejo del rate limit (429 - FIX #11 backend)
+      if (err.response?.status === 429) {
+        setError(
+          "Demasiados intentos. Esperá unos minutos antes de volver a intentar.",
+        );
+      } else {
+        setError(
+          err.response?.data?.message || "Error al conectar con el servidor",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -78,7 +86,7 @@ const Login = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="block w-full pl-11 pr-4 py-4 bg-purple-heart-50 border-2 border-transparent focus:border-purple-heart-300 focus:bg-white rounded-2xl text-purple-heart-900 placeholder-purple-heart-300 transition-all outline-none"
-                  placeholder="admin@retailgo.com"
+                  placeholder="admin@ventuc.com"
                 />
               </div>
             </div>
